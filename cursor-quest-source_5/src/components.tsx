@@ -1,0 +1,276 @@
+import { useMemo } from "react";
+import { motion } from "framer-motion";
+
+/* ------------------------------------------------------------------------ */
+/* BUILDER BECCA — character illustration                                    */
+/* ------------------------------------------------------------------------ */
+export function BuilderBecca({
+  size = 80,
+  pose = "stand",
+}: {
+  size?: number;
+  pose?: "stand" | "wave" | "hop";
+}) {
+  return (
+    <motion.svg
+      width={size}
+      height={size * 1.25}
+      viewBox="0 0 80 100"
+      fill="none"
+      animate={
+        pose === "hop"
+          ? { y: [0, -10, 0] }
+          : {}
+      }
+      transition={{ duration: 0.5, repeat: 0, repeatDelay: 0.6 }}
+    >
+      {/* shadow */}
+      <ellipse cx="40" cy="96" rx="17" ry="3.5" fill="#0B0B0C" opacity="0.1" />
+
+      {/* legs */}
+      <rect x="29" y="68" width="9" height="20" rx="4" fill="#3A3A3C" />
+      <rect x="42" y="68" width="9" height="20" rx="4" fill="#3A3A3C" />
+      {/* shoes */}
+      <rect x="26" y="85" width="14" height="7" rx="3.5" fill="#0B0B0C" />
+      <rect x="40" y="85" width="14" height="7" rx="3.5" fill="#0B0B0C" />
+
+      {/* far arm (behind body, static) */}
+      <rect x="56" y="44" width="10" height="24" rx="5" fill="#F4CBA3" transform="rotate(6 61 44)" />
+      <rect x="56" y="44" width="11" height="9" rx="4.5" fill="#D89A3A" transform="rotate(6 61.5 48.5)" />
+
+      {/* near arm (static, no wave) */}
+      <rect x="14" y="44" width="10" height="24" rx="5" fill="#F4CBA3" transform="rotate(-6 19 44)" />
+      <rect x="13" y="44" width="11" height="9" rx="4.5" fill="#D89A3A" transform="rotate(-6 18.5 48.5)" />
+
+      {/* jacket / torso */}
+      <path d="M26 44 Q26 38 40 38 Q54 38 54 44 L52 68 Q40 72 28 68 Z" fill="#E8B35A" />
+      <path d="M40 38 L40 70" stroke="#D89A3A" strokeWidth="1.2" opacity="0.5" />
+      <path d="M32 40 L36 66 M48 40 L44 66" stroke="#D89A3A" strokeWidth="1" opacity="0.4" />
+
+      {/* neck */}
+      <rect x="35" y="30" width="10" height="9" fill="#F1C39A" />
+
+      {/* head (skin) */}
+      <circle cx="40" cy="22" r="14.5" fill="#F1C39A" />
+
+      {/* ears */}
+      <ellipse cx="25.5" cy="23" rx="2.3" ry="3.2" fill="#F1C39A" />
+      <ellipse cx="54.5" cy="23" rx="2.3" ry="3.2" fill="#F1C39A" />
+
+      {/* hair back volume — wider than skull, gives real shape */}
+      <path
+        d="M24 24 C22 13, 28 4, 40 4 C52 4, 58 13, 56 24 C56 31, 53 37, 49 40 C52 30, 50 18.5, 40 18.5 C30 18.5, 28 30, 31 40 C27 37, 24 31, 24 24 Z"
+        fill="#3B2A1E"
+      />
+
+      {/* hair front fringe with natural center part */}
+      <path
+        d="M26 16 C26 8.5, 33 5, 40 5 C47 5, 54 8.5, 54 16 C54 18.5, 52.5 19.5, 51 18 C48 14, 44 12.5, 40 12.5 C36 12.5, 32 14, 29 18 C27.5 19.5, 26 18.5, 26 16 Z"
+        fill="#3B2A1E"
+      />
+      {/* face-framing strands */}
+      <path d="M27 17 C25.5 23, 26 29, 28.5 33" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <path d="M53 17 C54.5 23, 54 29, 51.5 33" stroke="#3B2A1E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {/* subtle highlight strands for dimension */}
+      <path d="M33 8 C32 11, 31.5 14, 32 17" stroke="#4A3826" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+      <path d="M47 8 C48 11, 48.5 14, 48 17" stroke="#4A3826" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+
+      {/* glasses — sized to the face, clear of the hairline */}
+      <rect x="28.5" y="20.5" width="10.5" height="7.5" rx="3.5" fill="none" stroke="#2B1D14" strokeWidth="1.6" />
+      <rect x="40.5" y="20.5" width="10.5" height="7.5" rx="3.5" fill="none" stroke="#2B1D14" strokeWidth="1.6" />
+      <line x1="39" y1="23.5" x2="40.5" y2="23.5" stroke="#2B1D14" strokeWidth="1.6" />
+      <line x1="26.5" y1="21.5" x2="28.5" y2="22" stroke="#2B1D14" strokeWidth="1.4" />
+      <line x1="51" y1="22" x2="53" y2="21.5" stroke="#2B1D14" strokeWidth="1.4" />
+
+      {/* eyes */}
+      <circle cx="33.7" cy="24.2" r="1.3" fill="#2B1D14" />
+      <circle cx="45.7" cy="24.2" r="1.3" fill="#2B1D14" />
+
+      {/* eyebrows */}
+      <path d="M31.5 19.5 Q33.7 18.3 36 19.5" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      <path d="M43.5 19.5 Q45.7 18.3 48 19.5" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+
+      {/* smile */}
+      <path d="M35.5 29.5 Q40 32.5 44.5 29.5" stroke="#A9684A" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+
+      {/* blush */}
+      <ellipse cx="31" cy="27.5" rx="2.6" ry="1.5" fill="#E8927A" opacity="0.45" />
+      <ellipse cx="49" cy="27.5" rx="2.6" ry="1.5" fill="#E8927A" opacity="0.45" />
+    </motion.svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* WORLD MAP TRAIL — the signature element                                   */
+/* ------------------------------------------------------------------------ */
+export function WorldMapTrail({
+  totalWorlds,
+  currentIndex,
+  jumping,
+  accentColor,
+}: {
+  totalWorlds: number;
+  currentIndex: number;
+  jumping: boolean;
+  accentColor: string;
+}) {
+  const nodes = useMemo(() => {
+    const arr = [];
+    for (let i = 0; i < totalWorlds; i++) {
+      const x = (i / (totalWorlds - 1)) * 100;
+      const wobble = i % 2 === 0 ? -10 : 10;
+      arr.push({ x, y: 50 + wobble });
+    }
+    return arr;
+  }, [totalWorlds]);
+
+  const pathD = useMemo(() => {
+    return nodes
+      .map((n, i) => `${i === 0 ? "M" : "L"} ${n.x} ${n.y}`)
+      .join(" ");
+  }, [nodes]);
+
+  const charX = nodes[currentIndex]?.x ?? 0;
+  const charY = nodes[currentIndex]?.y ?? 50;
+
+  return (
+    <div className="relative mx-auto h-24 w-full max-w-2xl sm:h-28">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+        <path
+          d={pathD}
+          fill="none"
+          stroke="#0B0B0C"
+          strokeOpacity="0.12"
+          strokeWidth="0.8"
+          strokeDasharray="2.5 2.5"
+          strokeLinecap="round"
+        />
+        {nodes.map((n, i) => (
+          <circle
+            key={i}
+            cx={n.x}
+            cy={n.y}
+            r={i === currentIndex ? 2.6 : 1.8}
+            fill={i <= currentIndex ? accentColor : "#0B0B0C"}
+            fillOpacity={i <= currentIndex ? 1 : 0.15}
+          />
+        ))}
+      </svg>
+
+      <motion.div
+        className="absolute"
+        style={{ left: `${charX}%`, top: `${charY}%` }}
+        animate={{
+          y: jumping ? [0, -22, 0] : [0, -3, 0],
+          x: jumping ? [0, 6, 0] : 0,
+        }}
+        transition={{
+          duration: jumping ? 0.7 : 1.8,
+          repeat: jumping ? 0 : Infinity,
+          ease: jumping ? [0.34, 1.56, 0.64, 1] : "easeInOut",
+        }}
+      >
+        <div className="-translate-x-1/2 -translate-y-1/2">
+          <BuilderBecca size={46} pose="stand" />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* PROGRESS BAR                                                               */
+/* ------------------------------------------------------------------------ */
+export function ProgressBar({ current, total }: { current: number; total: number }) {
+  return (
+    <div className="mx-auto flex max-w-xs items-center gap-3 sm:max-w-sm">
+      <span className="whitespace-nowrap text-xs font-bold text-ink/40">
+        {current}/{total}
+      </span>
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/[0.07]">
+        <motion.div
+          className="h-full rounded-full bg-gradient-to-r from-amber-400 to-amber-600"
+          initial={false}
+          animate={{ width: `${(current / total) * 100}%` }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* CONFETTI                                                                   */
+/* ------------------------------------------------------------------------ */
+export function Confetti() {
+  const pieces = useMemo(() => {
+    const colors = ["#E8B35A", "#E87D5A", "#6FA8D8", "#9B8AE8", "#0B0B0C"];
+    return Array.from({ length: 60 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      delay: Math.random() * 0.6,
+      duration: 2.2 + Math.random() * 1.4,
+      color: colors[i % colors.length],
+      size: 5 + Math.random() * 5,
+      rotate: Math.random() * 360,
+    }));
+  }, []);
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
+      {pieces.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute top-0 rounded-sm"
+          style={{
+            left: `${p.x}%`,
+            width: p.size,
+            height: p.size * 0.5,
+            backgroundColor: p.color,
+          }}
+          initial={{ y: -20, opacity: 1, rotate: 0 }}
+          animate={{
+            y: "110vh",
+            opacity: [1, 1, 0],
+            rotate: p.rotate,
+          }}
+          transition={{
+            delay: p.delay,
+            duration: p.duration,
+            ease: "easeIn",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* PARTICLE FIELD — ambient background                                       */
+/* ------------------------------------------------------------------------ */
+export function ParticleField() {
+  const dots = useMemo(() => {
+    return Array.from({ length: 18 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: 3 + Math.random() * 4,
+      duration: 6 + Math.random() * 6,
+      delay: Math.random() * 4,
+    }));
+  }, []);
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-60">
+      {dots.map((d) => (
+        <motion.div
+          key={d.id}
+          className="absolute rounded-full bg-amber-300/25"
+          style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size, height: d.size }}
+          animate={{ y: [0, -18, 0], opacity: [0.3, 0.7, 0.3] }}
+          transition={{ duration: d.duration, delay: d.delay, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
