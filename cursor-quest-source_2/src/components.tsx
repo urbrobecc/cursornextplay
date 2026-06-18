@@ -264,21 +264,29 @@ export function ProgressBar({ current, total }: { current: number; total: number
   );
 }
 
+function seededRandom(seed: number) {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  return value - Math.floor(value);
+}
+
 /* ------------------------------------------------------------------------ */
 /* CONFETTI                                                                   */
 /* ------------------------------------------------------------------------ */
 export function Confetti() {
   const pieces = useMemo(() => {
     const colors = ["#E8B35A", "#E87D5A", "#6FA8D8", "#9B8AE8", "#0B0B0C"];
-    return Array.from({ length: 60 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      delay: Math.random() * 0.6,
-      duration: 2.2 + Math.random() * 1.4,
-      color: colors[i % colors.length],
-      size: 5 + Math.random() * 5,
-      rotate: Math.random() * 360,
-    }));
+    return Array.from({ length: 60 }, (_, i) => {
+      const seed = i + 1;
+      return {
+        id: i,
+        x: seededRandom(seed) * 100,
+        delay: seededRandom(seed + 100) * 0.6,
+        duration: 2.2 + seededRandom(seed + 200) * 1.4,
+        color: colors[i % colors.length],
+        size: 5 + seededRandom(seed + 300) * 5,
+        rotate: seededRandom(seed + 400) * 360,
+      };
+    });
   }, []);
 
   return (
@@ -315,14 +323,17 @@ export function Confetti() {
 /* ------------------------------------------------------------------------ */
 export function ParticleField() {
   const dots = useMemo(() => {
-    return Array.from({ length: 18 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: 3 + Math.random() * 4,
-      duration: 6 + Math.random() * 6,
-      delay: Math.random() * 4,
-    }));
+    return Array.from({ length: 18 }, (_, i) => {
+      const seed = i + 501;
+      return {
+        id: i,
+        x: seededRandom(seed) * 100,
+        y: seededRandom(seed + 100) * 100,
+        size: 3 + seededRandom(seed + 200) * 4,
+        duration: 6 + seededRandom(seed + 300) * 6,
+        delay: seededRandom(seed + 400) * 4,
+      };
+    });
   }, []);
 
   return (
