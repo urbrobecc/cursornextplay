@@ -1,7 +1,7 @@
 import { useRef, useCallback } from "react";
 
 type WindowWithWebKitAudio = Window & {
-  webkitAudioContext: typeof AudioContext;
+  webkitAudioContext?: typeof AudioContext;
 };
 
 /**
@@ -15,6 +15,9 @@ export function useSound() {
     if (!ctxRef.current) {
       const AudioCtx =
         window.AudioContext || (window as WindowWithWebKitAudio).webkitAudioContext;
+      if (!AudioCtx) {
+        throw new Error("Web Audio API unavailable");
+      }
       ctxRef.current = new AudioCtx();
     }
     return ctxRef.current;
