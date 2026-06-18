@@ -1,5 +1,9 @@
 import { useRef, useCallback } from "react";
 
+type WindowWithWebKitAudio = Window & {
+  webkitAudioContext?: typeof AudioContext;
+};
+
 /**
  * Lightweight sound effects using the Web Audio API directly —
  * no external audio files needed, so the experience stays self-contained.
@@ -10,7 +14,10 @@ export function useSound() {
   const getCtx = useCallback(() => {
     if (!ctxRef.current) {
       const AudioCtx =
-        window.AudioContext || (window as any).webkitAudioContext;
+        window.AudioContext || (window as WindowWithWebKitAudio).webkitAudioContext;
+      if (!AudioCtx) {
+        throw new Error("Web Audio API unavailable");
+      }
       ctxRef.current = new AudioCtx();
     }
     return ctxRef.current;
