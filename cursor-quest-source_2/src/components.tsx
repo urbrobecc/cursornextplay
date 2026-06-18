@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { motion } from "framer-motion";
 
 /* ------------------------------------------------------------------------ */
@@ -11,6 +11,10 @@ export function BuilderBecca({
   size?: number;
   pose?: "stand" | "wave" | "hop";
 }) {
+  const idBase = useId().replace(/:/g, "");
+  const jacketGradientId = `${idBase}-builder-jacket-cute`;
+  const heartGradientId = `${idBase}-builder-heart-cute`;
+
   return (
     <motion.svg
       width={size}
@@ -26,19 +30,36 @@ export function BuilderBecca({
       }
       transition={{ duration: pose === "wave" ? 1.6 : 0.5, repeat: pose === "wave" ? Infinity : 0, repeatDelay: 0.6 }}
     >
+      <defs>
+        <linearGradient id={jacketGradientId} x1="26" y1="38" x2="54" y2="70" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F2C66E" />
+          <stop offset="1" stopColor="#E89A3D" />
+        </linearGradient>
+        <linearGradient id={heartGradientId} x1="39" y1="52" x2="47" y2="60" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FF8BA7" />
+          <stop offset="1" stopColor="#E85C7A" />
+        </linearGradient>
+      </defs>
+
       {/* shadow */}
-      <ellipse cx="40" cy="96" rx="17" ry="3.5" fill="#0B0B0C" opacity="0.1" />
+      <ellipse cx="40" cy="96" rx="18" ry="3.8" fill="#0B0B0C" opacity="0.09" />
 
       {/* legs */}
-      <rect x="29" y="68" width="9" height="20" rx="4" fill="#3A3A3C" />
-      <rect x="42" y="68" width="9" height="20" rx="4" fill="#3A3A3C" />
+      <rect x="29" y="67" width="9.5" height="20" rx="4.75" fill="#3A3A3C" />
+      <rect x="41.5" y="67" width="9.5" height="20" rx="4.75" fill="#3A3A3C" />
+      {/* tiny socks */}
+      <rect x="29.5" y="80" width="8.5" height="5" rx="2" fill="#FFF4DF" />
+      <rect x="42" y="80" width="8.5" height="5" rx="2" fill="#FFF4DF" />
       {/* shoes */}
       <rect x="26" y="85" width="14" height="7" rx="3.5" fill="#0B0B0C" />
       <rect x="40" y="85" width="14" height="7" rx="3.5" fill="#0B0B0C" />
+      <circle cx="35.5" cy="87.5" r="1" fill="#FFFFFF" opacity="0.55" />
+      <circle cx="49.5" cy="87.5" r="1" fill="#FFFFFF" opacity="0.55" />
 
       {/* far arm (behind body, static) */}
       <rect x="56" y="44" width="10" height="24" rx="5" fill="#F4CBA3" transform="rotate(6 61 44)" />
       <rect x="56" y="44" width="11" height="9" rx="4.5" fill="#D89A3A" transform="rotate(6 61.5 48.5)" />
+      <circle cx="62.5" cy="68.5" r="4.2" fill="#F4CBA3" />
 
       {/* near arm (animates on wave) */}
       <motion.g
@@ -48,26 +69,45 @@ export function BuilderBecca({
       >
         <rect x="14" y="44" width="10" height="24" rx="5" fill="#F4CBA3" transform="rotate(-6 19 44)" />
         <rect x="13" y="44" width="11" height="9" rx="4.5" fill="#D89A3A" transform="rotate(-6 18.5 48.5)" />
+        <circle cx="17" cy="68.5" r="4.2" fill="#F4CBA3" />
+        {pose === "wave" && (
+          <motion.path
+            d="M13.5 36.5 C11.5 33, 6.5 34.5, 7.4 39 C8.1 42.6, 13.5 45, 13.5 45 C13.5 45, 18.9 42.6, 19.6 39 C20.5 34.5, 15.5 33, 13.5 36.5 Z"
+            fill="#FF8BA7"
+            initial={{ opacity: 0, scale: 0.7, y: 5 }}
+            animate={{ opacity: [0, 1, 1, 0], scale: [0.7, 1, 1, 0.9], y: [5, 0, -8, -14] }}
+            transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 0.6 }}
+            style={{ transformOrigin: "13.5px 40px" }}
+          />
+        )}
       </motion.g>
 
       {/* jacket / torso */}
-      <path d="M26 44 Q26 38 40 38 Q54 38 54 44 L52 68 Q40 72 28 68 Z" fill="#E8B35A" />
+      <path d="M25 44 Q25 37 40 37 Q55 37 55 44 L52 69 Q40 73 28 69 Z" fill={`url(#${jacketGradientId})`} />
+      <path d="M29 42 Q40 36 51 42" stroke="#FFE3A8" strokeWidth="2" opacity="0.55" strokeLinecap="round" />
       <path d="M40 38 L40 70" stroke="#D89A3A" strokeWidth="1.2" opacity="0.5" />
       <path d="M32 40 L36 66 M48 40 L44 66" stroke="#D89A3A" strokeWidth="1" opacity="0.4" />
+      <path
+        d="M43 53.2 C41.3 50.8, 37.6 52, 38.2 55.2 C38.8 58.2, 43 60.5, 43 60.5 C43 60.5, 47.2 58.2, 47.8 55.2 C48.4 52, 44.7 50.8, 43 53.2 Z"
+        fill={`url(#${heartGradientId})`}
+      />
+      <path d="M31 50 H35 M45 50 H49" stroke="#FFEBC5" strokeWidth="1.4" opacity="0.7" strokeLinecap="round" />
 
       {/* neck */}
       <rect x="35" y="30" width="10" height="9" fill="#F1C39A" />
 
       {/* head (skin) */}
-      <circle cx="40" cy="22" r="14.5" fill="#F1C39A" />
+      <circle cx="40" cy="22.5" r="15.4" fill="#F1C39A" />
+      <circle cx="35" cy="32" r="2.6" fill="#E9A97F" opacity="0.18" />
+      <circle cx="45" cy="32" r="2.6" fill="#E9A97F" opacity="0.18" />
 
       {/* ears */}
-      <ellipse cx="25.5" cy="23" rx="2.3" ry="3.2" fill="#F1C39A" />
-      <ellipse cx="54.5" cy="23" rx="2.3" ry="3.2" fill="#F1C39A" />
+      <ellipse cx="24.9" cy="23.5" rx="2.6" ry="3.5" fill="#F1C39A" />
+      <ellipse cx="55.1" cy="23.5" rx="2.6" ry="3.5" fill="#F1C39A" />
 
       {/* hair back volume — wider than skull, gives real shape */}
       <path
-        d="M24 24 C22 13, 28 4, 40 4 C52 4, 58 13, 56 24 C56 31, 53 37, 49 40 C52 30, 50 18.5, 40 18.5 C30 18.5, 28 30, 31 40 C27 37, 24 31, 24 24 Z"
+        d="M23 24 C21.5 12.5, 27.5 3.5, 40 3.5 C52.5 3.5, 58.5 12.5, 57 24 C57 31.5, 53.5 38, 49 41 C52.5 30, 50 18, 40 18 C30 18, 27.5 30, 31 41 C26.5 38, 23 31.5, 23 24 Z"
         fill="#3B2A1E"
       />
 
@@ -82,28 +122,45 @@ export function BuilderBecca({
       {/* subtle highlight strands for dimension */}
       <path d="M33 8 C32 11, 31.5 14, 32 17" stroke="#4A3826" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
       <path d="M47 8 C48 11, 48.5 14, 48 17" stroke="#4A3826" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+      {/* sunny hair pin */}
+      <path d="M51.5 12 L53 15.2 L56.5 15.7 L54 18.2 L54.6 21.8 L51.5 20.1 L48.4 21.8 L49 18.2 L46.5 15.7 L50 15.2 Z" fill="#FFE27A" stroke="#D89A3A" strokeWidth="0.7" />
 
       {/* glasses — sized to the face, clear of the hairline */}
-      <rect x="28.5" y="20.5" width="10.5" height="7.5" rx="3.5" fill="none" stroke="#2B1D14" strokeWidth="1.6" />
-      <rect x="40.5" y="20.5" width="10.5" height="7.5" rx="3.5" fill="none" stroke="#2B1D14" strokeWidth="1.6" />
+      <rect x="28" y="20.2" width="11.2" height="8" rx="4" fill="#FFFFFF" fillOpacity="0.08" stroke="#2B1D14" strokeWidth="1.6" />
+      <rect x="40.8" y="20.2" width="11.2" height="8" rx="4" fill="#FFFFFF" fillOpacity="0.08" stroke="#2B1D14" strokeWidth="1.6" />
       <line x1="39" y1="23.5" x2="40.5" y2="23.5" stroke="#2B1D14" strokeWidth="1.6" />
       <line x1="26.5" y1="21.5" x2="28.5" y2="22" stroke="#2B1D14" strokeWidth="1.4" />
       <line x1="51" y1="22" x2="53" y2="21.5" stroke="#2B1D14" strokeWidth="1.4" />
 
       {/* eyes */}
-      <circle cx="33.7" cy="24.2" r="1.3" fill="#2B1D14" />
-      <circle cx="45.7" cy="24.2" r="1.3" fill="#2B1D14" />
+      <circle cx="33.7" cy="24.3" r="1.55" fill="#2B1D14" />
+      <circle cx="46.3" cy="24.3" r="1.55" fill="#2B1D14" />
+      <circle cx="33.15" cy="23.75" r="0.45" fill="#FFFFFF" />
+      <circle cx="45.75" cy="23.75" r="0.45" fill="#FFFFFF" />
 
       {/* eyebrows */}
       <path d="M31.5 19.5 Q33.7 18.3 36 19.5" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
       <path d="M43.5 19.5 Q45.7 18.3 48 19.5" stroke="#3B2A1E" strokeWidth="1.1" fill="none" strokeLinecap="round" />
 
       {/* smile */}
-      <path d="M35.5 29.5 Q40 32.5 44.5 29.5" stroke="#A9684A" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M35 29.3 Q40 33.7 45 29.3" stroke="#A9684A" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M37.2 30.5 Q40 32.2 42.8 30.5 Q40 34 37.2 30.5 Z" fill="#FFFFFF" opacity="0.65" />
 
       {/* blush */}
-      <ellipse cx="31" cy="27.5" rx="2.6" ry="1.5" fill="#E8927A" opacity="0.45" />
-      <ellipse cx="49" cy="27.5" rx="2.6" ry="1.5" fill="#E8927A" opacity="0.45" />
+      <ellipse cx="30.5" cy="28" rx="3.2" ry="1.8" fill="#F08FA0" opacity="0.52" />
+      <ellipse cx="49.5" cy="28" rx="3.2" ry="1.8" fill="#F08FA0" opacity="0.52" />
+      <path d="M27.5 27.8 L29 27.2 M31 28.8 L32.5 28.2" stroke="#FFFFFF" strokeWidth="0.55" opacity="0.45" strokeLinecap="round" />
+      <path d="M46.5 28.2 L48 28.8 M51 27.2 L52.5 27.8" stroke="#FFFFFF" strokeWidth="0.55" opacity="0.45" strokeLinecap="round" />
+
+      {/* tiny sparkle for extra charm */}
+      <motion.g
+        animate={{ scale: [1, 1.18, 1], opacity: [0.65, 1, 0.65] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "61px 12px" }}
+      >
+        <path d="M61 6 L62.4 10.6 L67 12 L62.4 13.4 L61 18 L59.6 13.4 L55 12 L59.6 10.6 Z" fill="#FFE27A" />
+        <circle cx="68" cy="21" r="1.2" fill="#FFB3C7" opacity="0.8" />
+      </motion.g>
     </motion.svg>
   );
 }
